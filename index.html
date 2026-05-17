@@ -4,761 +4,545 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Page with Tailwind</title>
+    <title>Ziora — Premium Fashion Collections</title>
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts for Luxury Editorial Styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
 
     <style>
         body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
 
-        .welcomebar {
-            background-image: url(/imges/brown.jpg);
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            height: 80%;
+        .font-serif-luxury {
+            font-family: 'Cormorant Garamond', serif;
         }
 
-        .h1 {
-            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
         }
 
-        /* .b{
-            font-family: initial0;
-        } */
-        .p {
-            font-family: monospace;
-            font-size: xx-large;
-        }
-
-        .fs {
-            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-        }
-
-        .weddingcollection {
-            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            /* IE and Edge */
+            scrollbar-width: none;
+            /* Firefox */
         }
     </style>
 </head>
 
-<body class="bg-gray-60 w-screen h-screen">
+<body class="bg-[#FBFBF9] text-[#111111] antialiased min-h-screen">
 
-
-
-
-    <nav class="bg-[#f8f6f2] fixed w-full top-0 z-50 border-b border-gray-200">
-        <div class="max-w-7xl mx-auto px-6">
+    <!-- Premium Navigation Bar -->
+    <nav
+        class="bg-[#FBFBF9]/90 backdrop-blur-md fixed w-full top-0 z-50 border-b border-gray-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
 
-                <!-- Logo -->
-                <div class="text-3xl font-semibold tracking-widest text-gray-800">
-                    <img src="./Fashion_images/logo.png" alt="" width="140px">
+                <!-- Logo Container -->
+                <div class="flex-shrink-0 flex items-center">
+                    <!-- Placeholder text fallback if image is missing to maintain luxury look -->
+                    <span
+                        class="font-serif-luxury text-3xl font-semibold tracking-widest text-[#111111] uppercase">Ziora</span>
+                    <!-- <img src="./Fashion_images/logo.png" alt="Ziora Logo" class="w-32 md:w-36 ml-2"> -->
                 </div>
 
-                <!-- Center Menu -->
-                <div class="hidden md:flex space-x-10 text-sm tracking-wide font-medium text-gray-700">
-                    <a href="#" class="hover:text-black">HOME</a>
-                    <a href="#" class="hover:text-black">SHOP</a>
-                    <a href="#" class="hover:text-black">BLOG</a>
-                    <a href="#" class="hover:text-black">PAGES</a>
-                    <a href="#" class="hover:text-black">BLOG</a>
-                    <a href="#" class="hover:text-black">CONTACT</a>
+                <!-- Desktop Elegant Menu -->
+                <div class="hidden md:flex space-x-10 text-xs tracking-[0.2em] font-medium text-gray-600">
+                    <a href="#"
+                        class="hover:text-black transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-black after:transition-all">HOME</a>
+                    <a href="#"
+                        class="hover:text-black transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-black after:transition-all">SHOP</a>
+                    <a href="#"
+                        class="hover:text-black transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-black after:transition-all">BLOG</a>
+                    <a href="#"
+                        class="hover:text-black transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-black after:transition-all">PAGES</a>
+                    <a href="#"
+                        class="hover:text-black transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 hover:after:w-full after:bg-black after:transition-all">CONTACT</a>
                 </div>
 
-
-
-                <!-- Right Side -->
-
-                <div class="hidden lg:flex items-center space-x-4">
-                    <form class="w-[280px]">
-                        <div class="relative">
-                            <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                                <svg class="w-4 h-4 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none"
-                                    viewBox="0 0 20 20">
-                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
-                                </svg>
-                            </div>
-                            <input type="search" id="default-search"
-                                class="block w-full p-2.5 pl-10 text-sm text-gray-900 border border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 focus:border-blue-500"
-                                placeholder="Search..." required />
-                        </div>
-                    </form>
-
-                    <div>
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="w-7 h-7 text-gray-700 hover:text-indigo-600 transition">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437m0 0L6.75 14.25a1.125 1.125 0 001.125.75h9.75a1.125 1.125 0 001.125-.75l1.5-6.75H5.108m0 0L4.5 4.5m0 0H2.25" />
-                            <circle cx="9" cy="19" r="1" />
-                            <circle cx="17" cy="19" r="1" />
+                <!-- Right Side Actions (Desktop) -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <!-- Minimalist Search Inside Container -->
+                    <div class="relative hidden lg:block">
+                        <input type="search"
+                            class="w-48 bg-transparent text-sm border-b border-gray-300 focus:border-black focus:outline-none pb-1 pl-6 transition-all placeholder-gray-400 font-light"
+                            placeholder="Search collection...">
+                        <svg class="w-4 h-4 text-gray-400 absolute left-0 top-1" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                         </svg>
-
                     </div>
 
+                    <!-- Cart Component with Badge -->
+                    <button class="relative text-gray-800 hover:text-amber-800 transition p-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 stroke-[1.5]" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                        </svg>
+                        <span
+                            class="absolute top-0 right-0 bg-[#A68A64] text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center transform translate-x-1 -translate-y-1">2</span>
+                    </button>
+                </div>
+
+                <!-- Minimalist Hamburger Button -->
+                <button id="menu-btn" class="md:hidden text-gray-800 focus:outline-none p-2">
+                    <svg id="menu-icon" class="w-6 h-6 transition-transform" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Drawer Menu Menu -->
+            <div id="menu"
+                class="hidden md:hidden pb-6 pt-2 border-t border-gray-100 flex flex-col space-y-4 text-xs tracking-[0.2em] font-medium text-gray-600 transition-all duration-300">
+                <a href="#" class="hover:text-black py-1">HOME</a>
+                <a href="#" class="hover:text-black py-1">SHOP</a>
+                <a href="#" class="hover:text-black py-1">BLOG</a>
+                <a href="#" class="hover:text-black py-1">PAGES</a>
+                <a href="#" class="hover:text-black py-1">CONTACT</a>
+                <div class="pt-4 border-t border-gray-100 flex flex-col space-y-4">
+                    <input type="text" placeholder="Search collection..."
+                        class="p-3 bg-gray-50 border-0 focus:ring-1 focus:ring-black rounded-lg text-sm">
+                    <button
+                        class="flex items-center justify-center space-x-2 bg-[#111111] text-white py-3 rounded-lg font-normal tracking-wide hover:bg-black">
+                        <span>🛒 View Shopping Cart</span>
+                    </button>
                 </div>
             </div>
+        </div>
     </nav>
 
+    <!-- Editorial Hero Section -->
 
 
+    <!-- Carousel Product Slider Slider Section -->
+    <section class="py-12 pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
 
+        <!-- Section Header Layout -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
+            <div class="max-w-xl">
+                <span class="text-xs tracking-[0.3em] font-medium text-[#A68A64] uppercase mb-3 block">Curated
+                    Ensembles</span>
+                <h2 class="font-serif-luxury text-3xl sm:text-5xl font-normal text-gray-900 tracking-wide">
+                    New Arrivals Showcase
+                </h2>
+                <div class="h-[2px] w-12 bg-[#A68A64] mt-4"></div>
+            </div>
 
+            <!-- Modern Slider Control Interface Layout buttons -->
+            <div class="hidden sm:flex items-center space-x-3 mt-6 sm:mt-0">
+                <button id="prevBtn"
+                    class="w-12 h-12 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-[#111111] hover:text-white hover:border-black active:scale-95 transition-all duration-300 shadow-sm"
+                    aria-label="Previous Slide">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7">
+                        </path>
+                    </svg>
+                </button>
+                <button id="nextBtn"
+                    class="w-12 h-12 rounded-full border border-gray-200 bg-white flex items-center justify-center hover:bg-[#111111] hover:text-white hover:border-black active:scale-95 transition-all duration-300 shadow-sm"
+                    aria-label="Next Slide">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
 
+        <!-- Slider Viewport Track Container Component -->
+        <div id="slider" class="flex gap-6 overflow-x-auto scroll-smooth no-scrollbar snap-x snap-mandatory pb-4">
 
+            <!-- Premium Product Card Module 1 -->
+            <div
+                class="min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start group bg-white p-3 rounded-2xl border border-gray-100/40 shadow-sm">
+                <div class="relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4]">
+                    <img src="./Fashion_images/combo1 (2).jpg" alt="Hoodie & Jogger Combo Set"
+                        class="w-full h-full object-cover transition duration-[1.2s] ease-out group-hover:scale-105">
 
+                    <!-- Premium Glassmorphism Action Overlay -->
+                    <div
+                        class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center p-6 backdrop-blur-[2px]">
+                        <button
+                            class="w-full py-3 bg-white/95 text-[#111111] text-xs font-semibold tracking-widest uppercase rounded-lg shadow-xl hover:bg-black hover:text-white transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            Quick View
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-5 px-1 pb-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3
+                                class="text-sm font-medium text-gray-900 group-hover:text-[#A68A64] transition-colors duration-300">
+                                Hoodie & Jogger Premium Combo</h3>
+                            <p class="text-xs text-gray-400 font-light mt-1">Lounge & Outerwear</p>
+                        </div>
+                        <span class="text-sm font-semibold text-[#111111] tracking-wide">₹1,599</span>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Premium Product Card Module 2 -->
+            <div
+                class="min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start group bg-white p-3 rounded-2xl border border-gray-100/40 shadow-sm">
+                <div class="relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4]">
+                    <img src="./Fashion_images/combo02.jpg" alt="T-shirt & Jeans Combo"
+                        class="w-full h-full object-cover transition duration-[1.2s] ease-out group-hover:scale-105">
 
+                    <div
+                        class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center p-6 backdrop-blur-[2px]">
+                        <button
+                            class="w-full py-3 bg-white/95 text-[#111111] text-xs font-semibold tracking-widest uppercase rounded-lg shadow-xl hover:bg-black hover:text-white transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            Quick View
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-5 px-1 pb-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3
+                                class="text-sm font-medium text-gray-900 group-hover:text-[#A68A64] transition-colors duration-300">
+                                T-Shirt & Premium Denim Combo</h3>
+                            <p class="text-xs text-gray-400 font-light mt-1">Urban Smart Casual</p>
+                        </div>
+                        <span class="text-sm font-semibold text-[#111111] tracking-wide">₹1,299</span>
+                    </div>
+                </div>
+            </div>
 
+            <!-- Premium Product Card Module 3 -->
+            <div
+                class="min-w-[85%] sm:min-w-[45%] lg:min-w-[31.5%] snap-start group bg-white p-3 rounded-2xl border border-gray-100/40 shadow-sm">
+                <div class="relative overflow-hidden rounded-xl bg-stone-100 aspect-[3/4]">
+                    <img src="./Fashion_images/combo1 (1).jpg" alt="Shirt & Pant Combo"
+                        class="w-full h-full object-cover transition duration-[1.2s] ease-out group-hover:scale-105">
 
+                    <div
+                        class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-center p-6 backdrop-blur-[2px]">
+                        <button
+                            class="w-full py-3 bg-white/95 text-[#111111] text-xs font-semibold tracking-widest uppercase rounded-lg shadow-xl hover:bg-black hover:text-white transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                            Quick View
+                        </button>
+                    </div>
+                </div>
+                <div class="mt-5 px-1 pb-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3
+                                class="text-sm font-medium text-gray-900 group-hover:text-[#A68A64] transition-colors duration-300">
+                                Classic Shirt & Trouser Combo</h3>
+                            <p class="text-xs text-gray-400 font-light mt-1">Tailored Formal Minimalist</p>
+                        </div>
+                        <span class="text-sm font-semibold text-[#111111] tracking-wide">₹1,199</span>
+                    </div>
+                </div>
+            </div>
 
+        </div>
+    </section>
 
-
-
-
-
+    <!-- Native JavaScript Controller Component Modules logic execution -->
     <script>
-        const toggle = document.getElementById("menu-toggle");
-        const menu = document.getElementById("mobile-menu");
+        // Hamburger Drawer Toggle Execution logic block
+        const btn = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu");
 
-        toggle.addEventListener("click", () => {
+        btn.addEventListener("click", () => {
             menu.classList.toggle("hidden");
         });
+
+        // Horizontal Carousel Scroll Control Matrix Component configuration setup
+        const slider = document.getElementById("slider");
+        const next = document.getElementById("nextBtn");
+        const prev = document.getElementById("prevBtn");
+
+        // Dynamically compute layout metrics offset widths for adaptive display sizing mechanics
+        next.onclick = () => {
+            const cardWidth = slider.querySelector('.snap-start').offsetWidth + 24;
+            slider.scrollBy({ left: cardWidth, behavior: "smooth" });
+        };
+
+        prev.onclick = () => {
+            const cardWidth = slider.querySelector('.snap-start').offsetWidth + 24;
+            slider.scrollBy({ left: -cardWidth, behavior: "smooth" });
+        };
     </script>
 
 
 
 
+<section class="bg-[#fcfbf9] py-24 px-6 md:px-12 lg:px-20">
 
-
-    <!-- <section class=" bg-gray-200 rounded-2xl  px-4 sm:px-6 lg:px-20 h-[88%] pt-6">
-        <div class="flex flex-col lg:flex-row items-center justify-between gap-10">
-
-            <div class="w-[60%] pt-15 pb-12">
-                <h1 class="text-4xl sm:text-5xl md:text-6xl  lg:text-7xl font-extrabold  text-gray-900">
-                    Welcome To
-                    <span class="text-yellow-600">Ziora</span>
-                </h1>
-                <p class="text-lg sm:text-xl md:text-2xl  lg:text-4xl font-semibold mt- ps-2">Zoom into a Zestful
-                    Shopping
-                    Zone</p>
-                <p class="text-lg sm:text-xl md:text-2xl  lg:text-xl text-gray-700 mt-7  ps-8">
-                    "Ziora is your trusted online fashion destination bringing the latest trends, <br>
-                    premium quality, and affordable prices — <span class="text-gray-900 font-semibold">All in one
-                        place.</span> From everyday essentials <br>to exclusive
-                    collections, we curate styles that match every personality and occasion."
-                </p>
-                <div class="ps-2 ">
-                    <button
-                        class="mt-8 px-6 py-3 rounded-xl bg-yellow-500 text-white text-xl font-semibold hover:bg-yellow-600 shadow-md hover:shadow-lg transition">
-                        Shop Now
-                    </button>
-                </div>
-
-                <div class="flex">
-
-                    <div class="flex pt-10 pe-5 justify-center items-center ">
-                        <div class="w-[85px] pe-5"><img
-                                src="./Fashion_images/delivery van.png" alt=""></div>
-                        <div>
-                            <h5 class="text-xl font-semibold">Fast & Secure Delivery</h5>
-                            <p class="text">Quick and safe doorstep delivery <br>for all your favorite items. </p>
-                        </div>
-                    </div>
-
-                    <div class="flex pt-10  justify-center items-center">
-                        <div class="w-[85px]"><img src="./Fashion_images/giftbox (1).png"
-                                alt=""></div>
-                        <div>
-                            <h5 class="text-xl font-semibold">Custom Gift Wrapping</h5>
-                            <p class="text">Make your gifts memorable with <br>our stylish and creative wrapping
-                                service. </p>
-                        </div>
-                    </div>
-
-
-
-
-
-                </div>
-            </div>
-
-            <div class=" w-[40%]">
-                <a href="">
-                    <img src="./Fashion_images/bgg.png" alt=""
-                        class=" sm:w-72 md:w-96 lg:w-[450px] drop-shadow-xl pt-20"></a>
-            </div>
-
-        </div>
-    </section> -->
-
-
-
-
-
-
-  <section class="bg-[#f8f6f2] py-24 px-6 lg:px-20 relative">
-
-    <!-- Section Title -->
-    <div class="text-center max-w-3xl mx-auto">
-        <h2 class="text-5xl md:text-6xl font-medium text-gray-900 mb-6"
-            style="font-family: 'Playfair Display', serif;">
-            New Collections
-        </h2>
-
-        <p class="text-gray-500 text-lg leading-relaxed">
-            Explore our newest fashion combos designed with elegance and modern
-            aesthetics. Discover premium quality styles crafted to elevate
-            your everyday look effortlessly.
-        </p>
-    </div>
-
-    <!-- Left Arrow -->
-    <div class="absolute left-6 top-1/2 transform -translate-y-1/2 hidden lg:flex">
-        <button class="w-16 h-16 rounded-full border border-gray-300 flex items-center justify-center text-xl hover:bg-white transition">
-            ←
-        </button>
-    </div>
-
-
-
-
-    
-    <!-- Product Grid -->
-    <div class="grid md:grid-cols-3 gap-12 mt-16">
-
-        <!-- Item 1 -->
-        <div class="group">
-            <div class="overflow-hidden">
-                <img src="./Fashion_images/combo1 (2).jpg"
-                    class="w-full h-[480px] object-cover transition duration-700 group-hover:scale-105">
-            </div>
-            <div class="mt-4 text-center">
-                <h3 class="text-lg font-medium text-gray-900">Hoodie & Jogger Combo</h3>
-                <p class="text-gray-500 mt-2">₹1599</p>
-            </div>
-        </div>
-
-        <!-- Item 2 -->
-        <div class="group">
-            <div class="overflow-hidden">
-                <img src="./Fashion_images/combo02.jpg"
-                    class="w-full h-[480px] object-cover transition duration-700 group-hover:scale-105">
-            </div>
-            <div class="mt-4 text-center">
-                <h3 class="text-lg font-medium text-gray-900">Casual T-shirt & Jeans Combo</h3>
-                <p class="text-gray-500 mt-2">₹1299</p>
-            </div>
-        </div>
-
-        <!-- Item 3 -->
-        <div class="group">
-            <div class="overflow-hidden">
-                <img src="./Fashion_images/combo1 (1).jpg"
-                    class="w-full h-[480px] object-cover transition duration-700 group-hover:scale-105">
-            </div>
-            <div class="mt-4 text-center">
-                <h3 class="text-lg font-medium text-gray-900">Shirt & Pant Combo</h3>
-                <p class="text-gray-500 mt-2">₹1199</p>
-            </div>
-        </div>
-
-    </div>
-
-    <!-- Right Arrow -->
-    <div class="absolute right-6 top-1/2 transform -translate-y-1/2 hidden lg:flex">
-        <button class="w-16 h-16 rounded-full border border-gray-300 flex items-center justify-center text-xl hover:bg-white transition">
-            →
-        </button>
-    </div>
-
-</section>
-
-
-
-
-
-   <section class="bg-[#f8f6f2] py-20 px-6 lg:px-20">
-
-    <!-- Section Title -->
-    <div class="text-center mb-14">
-        <h2 class="text-4xl md:text-5xl font-medium text-gray-900"
-            style="font-family: 'Playfair Display', serif;">
+    <!-- Title Area (Elevated with tracking and refined typography) -->
+    <div class="text-center mb-20 max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-light tracking-wide text-gray-900 font-serif">
             Shop By Category
         </h2>
-        <p class="text-gray-500 mt-4 text-lg">
-            Discover fashion curated for every style and occasion.
+        <div class="w-12 h-[1px] bg-gray-400 mx-auto mt-4 mb-3"></div>
+        <p class="text-gray-500 text-sm tracking-wider uppercase font-light">
+            Curated pieces for every style and occasion
         </p>
     </div>
 
-    <!-- Category Grid -->
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+    <!-- Premium Asymmetric Bento Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 auto-rows-[280px] md:auto-rows-[240px] lg:auto-rows-[280px]">
 
-        <!-- Womenswear -->
-        <a href="#" class="group relative overflow-hidden">
-            <img src="./Fashion_images/fs (5).jpg"
-                class="w-full h-[320px] object-cover transition duration-500 group-hover:scale-105">
-
-            <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                <h3 class="text-white text-lg font-semibold tracking-wide">WOMENSWEAR</h3>
+        <!-- Womenswear: Elegant Hero Card (Left Column Dominant) -->
+        <a href="#" class="group relative sm:col-span-2 sm:row-span-2 overflow-hidden rounded-xl bg-gray-100">
+            <img src="./Fashion_images/fs (5).jpg" alt="Womenswear"
+                class="w-full h-full object-cover transition duration-[1.2s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105">
+            <!-- Subtle gradient overlay instead of heavy solid black -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent flex items-end p-8 md:p-10">
+                <div>
+                    <h3 class="text-white text-2xl md:text-3xl font-light tracking-wide font-serif">Womenswear</h3>
+                    <p class="text-gray-200 text-xs tracking-widest uppercase mt-2 opacity-0 transform translate-y-2 transition duration-500 group-hover:opacity-100 group-hover:translate-y-0">Explore Collection &rarr;</p>
+                </div>
             </div>
         </a>
 
-        <!-- Menswear -->
-        <a href="menswears.html" class="group relative overflow-hidden">
-            <img src="./Fashion_images/men shirt.jpg"
-                class="w-full h-[320px] object-cover transition duration-500 group-hover:scale-105">
-
-            <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                <h3 class="text-white text-lg font-semibold tracking-wide">MENSWEAR</h3>
+        <!-- Menswear: Tall/Standard Classic Grid Fit -->
+        <a href="menswears.html" class="group relative overflow-hidden rounded-xl bg-gray-100">
+            <img src="./Fashion_images/men shirt.jpg" alt="Menswear"
+                class="w-full h-full object-cover transition duration-[1.2s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition duration-500 flex items-center justify-center p-4">
+                <h3 class="text-white text-lg tracking-widest uppercase font-light border-b border-transparent group-hover:border-white/60 pb-1 transition duration-500">
+                    Menswear
+                </h3>
             </div>
         </a>
 
         <!-- Kidswear -->
-        <a href="#" class="group relative overflow-hidden">
-            <img src="./Fashion_images/kidss (2).jpg"
-                class="w-full h-[320px] object-cover transition duration-500 group-hover:scale-105">
-
-            <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                <h3 class="text-white text-lg font-semibold tracking-wide">KIDSWEAR</h3>
+        <a href="#" class="group relative overflow-hidden rounded-xl bg-gray-100">
+            <img src="./Fashion_images/kidss (2).jpg" alt="Kidswear"
+                class="w-full h-full object-cover transition duration-[1.2s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105">
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition duration-500 flex items-center justify-center p-4">
+                <h3 class="text-white text-lg tracking-widest uppercase font-light border-b border-transparent group-hover:border-white/60 pb-1 transition duration-500">
+                    Kidswear
+                </h3>
             </div>
         </a>
 
-        <!-- Jackets -->
-        <a href="#" class="group relative overflow-hidden">
-            <img src="./Fashion_images/men shirt2.jpg"
-                class="w-full h-[320px] object-cover transition duration-500 group-hover:scale-105">
-
-            <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                <h3 class="text-white text-lg font-semibold tracking-wide">JACKETS</h3>
-            </div>
-        </a>
-
-        <!-- Footwear -->
-        <a href="#" class="group relative overflow-hidden">
-            <img src="./Fashion_images/footwears.jpg"
-                class="w-full h-[320px] object-cover transition duration-500 group-hover:scale-105">
-
-            <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                <h3 class="text-white text-lg font-semibold tracking-wide">FOOTWEAR</h3>
+        <!-- Jackets Collection: Dynamic Landscape Span across the bottom right -->
+        <a href="#" class="group relative sm:col-span-2 overflow-hidden rounded-xl bg-gray-100">
+            <img src="./Fashion_images/men shirt2.jpg" alt="Jackets"
+                class="w-full h-full object-cover transition duration-[1.2s] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-transparent flex items-center p-8 md:p-10">
+                <div>
+                    <h3 class="text-white text-xl md:text-2xl font-light tracking-wide font-serif">Jackets Collection</h3>
+                    <span class="inline-block text-white/80 text-xs tracking-widest uppercase mt-1 border-b border-white/40 pb-0.5">Season Drop</span>
+                </div>
             </div>
         </a>
 
     </div>
-
 </section>
 
 
 
-  
+
 
 
 
     <!-- weekend offer -->
-   <section class="bg-gray-50 w-full px-6 py-12">
-    <div class="max-w-7xl mx-auto">
+    <section class="bg-gray-50 w-full px-6 py-12">
+        <div class="max-w-7xl mx-auto">
 
-        <!-- Section Title -->
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-gray-800">Weekend Special Offers</h2>
-            <p class="text-gray-500 mt-2">Limited time deals on trending collections</p>
-        </div>
+            <!-- Section Title -->
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-800">Weekend Special Offers</h2>
+                <p class="text-gray-500 mt-2">Limited time deals on trending collections</p>
+            </div>
 
-        <!-- Product Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
 
-            <!-- Product Card -->
-            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
-                <div class="relative">
-                    <img src="./Fashion_images/jersy (2).jpg"
-                        class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
+                <!-- Product Card -->
+                <div
+                    class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <img src="./Fashion_images/jersy (2).jpg"
+                            class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
 
-                    <!-- Discount Badge -->
-                    <!-- <span
+                        <!-- Discount Badge -->
+                        <!-- <span
                         class="absolute top-3 left-3 bg-red-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
                         30% OFF
                     </span> -->
-                </div>
-
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-gray-800">1984/86 Celtics Away S-XXL</h3>
-
-                    <div class="flex items-center mt-3">
-                        <span class="text-gray-400 line-through mr-3">₹299</span>
-                        <span class="text-xl font-bold text-green-600">₹219</span>
                     </div>
 
-                    <button
-                        class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
-                        Shop Now
-                    </button>
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold text-gray-800">1984/86 Celtics Away S-XXL</h3>
+
+                        <div class="flex items-center mt-3">
+                            <span class="text-gray-400 line-through mr-3">₹299</span>
+                            <span class="text-xl font-bold text-green-600">₹219</span>
+                        </div>
+
+                        <button class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
+                            Shop Now
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Duplicate this card and change content/images -->
+                <!-- Duplicate this card and change content/images -->
 
-            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
-                <div class="relative">
-                    <img src="./Fashion_images/jersy1 (2).jpg"
-                        class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
-                    <!-- <span
+                <div
+                    class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <img src="./Fashion_images/jersy1 (2).jpg"
+                            class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
+                        <!-- <span
                         class="absolute top-3 left-3 bg-red-500 text-white text-xs font-semibold px-3 py-1 rounded-full">
                         35% OFF
                     </span> -->
-                </div>
-
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-gray-800">Shirt & Pant Combo</h3>
-                    <div class="flex items-center mt-3">
-                        <span class="text-gray-400 line-through mr-3">₹299</span>
-                        <span class="text-xl font-bold text-green-600">₹199</span>
                     </div>
-                    <button
-                        class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
-                        Shop Now
-                    </button>
-                </div>
-            </div>
 
-            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
-                <div class="relative">
-                    <img src="./Fashion_images/jersy (4).jpg"
-                        class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
-                    <span
-                        class="">
-                        
-                    </span>
-                </div>
-
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-gray-800">Liverpool FC Away Kit</h3>
-                    <div class="flex items-center mt-3">
-                        <span class="text-gray-400 line-through mr-3">₹299</span>
-                        <span class="text-xl font-bold text-green-600">₹160</span>
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold text-gray-800">Shirt & Pant Combo</h3>
+                        <div class="flex items-center mt-3">
+                            <span class="text-gray-400 line-through mr-3">₹299</span>
+                            <span class="text-xl font-bold text-green-600">₹199</span>
+                        </div>
+                        <button class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
+                            Shop Now
+                        </button>
                     </div>
-                    <button
-                        class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
-                        Shop Now
-                    </button>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
-                <div class="relative">
-                    <img src="./Fashion_images/jersy1 (3).jpg"
-                        class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
-                    <span
-                        class="">
-                     
-                    </span>
                 </div>
 
-                <div class="p-5">
-                    <h3 class="text-lg font-semibold text-gray-800">Premium Shirt & Pant Combo</h3>
-                    <div class="flex items-center mt-3">
-                        <span class="text-gray-400 line-through mr-3">₹299</span>
-                        <span class="text-xl font-bold text-green-600">₹199</span>
+                <div
+                    class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <img src="./Fashion_images/jersy (4).jpg"
+                            class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
+                        <span class="">
+
+                        </span>
                     </div>
-                    <button
-                        class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
-                        Shop Now
-                    </button>
+
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold text-gray-800">Liverpool FC Away Kit</h3>
+                        <div class="flex items-center mt-3">
+                            <span class="text-gray-400 line-through mr-3">₹299</span>
+                            <span class="text-xl font-bold text-green-600">₹160</span>
+                        </div>
+                        <button class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
+                            Shop Now
+                        </button>
+                    </div>
                 </div>
+
+                <div
+                    class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition duration-300 overflow-hidden group">
+                    <div class="relative">
+                        <img src="./Fashion_images/jersy1 (3).jpg"
+                            class="w-full h-[320px] object-cover group-hover:scale-105 transition duration-300">
+                        <span class="">
+
+                        </span>
+                    </div>
+
+                    <div class="p-5">
+                        <h3 class="text-lg font-semibold text-gray-800">Premium Shirt & Pant Combo</h3>
+                        <div class="flex items-center mt-3">
+                            <span class="text-gray-400 line-through mr-3">₹299</span>
+                            <span class="text-xl font-bold text-green-600">₹199</span>
+                        </div>
+                        <button class="mt-5 w-full bg-black text-white py-2 rounded-lg hover:bg-gray-800 transition">
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+
             </div>
 
         </div>
-
-    </div>
-</section>
+    </section>
 
 
-
-    <section class="w-full px-6 py-8 ">
+    <section class="w-full px-6 py-8">
         <h1 class="text-2xl font-semibold mb-8 text-gray-800 text-center pt-5">Hottest brands on offer</h1>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-4 mb-4">
 
-            <div class="hover:shadow-lg rounded-b-xl">
-                <img src="./Fashion_images/zaraa.jpg" alt="" class="rounded-t-lg">
+        <!-- 
+      Changed to a flexible container:
+      - Mobile: `flex overflow-x-auto snap-x snap-mandatory scrollbar-none` creates a swipable row.
+      - Desktop (lg): `lg:grid lg:grid-cols-5 lg:gap-6` restores the 5-column layout.
+    -->
+        <div
+            class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 lg:grid lg:grid-cols-5 lg:gap-6 lg:pb-0 mt-4 mb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+
+            <!-- Card 1: ZARA -->
+            <!-- Added `min-w-[75%] sm:min-w-[45%] lg:min-w-0 snap-center` to handle mobile sizing and snapping -->
+            <div
+                class="min-w-[75%] sm:min-w-[45%] lg:min-w-0 snap-center hover:shadow-lg rounded-b-xl border border-gray-100 lg:border-0 flex flex-col justify-between bg-white">
+                <img src="./Fashion_images/zaraa.jpg" alt="Zara" class="rounded-t-lg w-full object-cover">
                 <div class="p-4">
                     <h3 class="text-xl font-semibold text-gray-800 text-center">ZARA</h3>
                 </div>
             </div>
 
-            <div class="hover:shadow-lg rounded-b-xl">
-                <img src="./Fashion_images/h&m.jpg" alt="" class="rounded-t-lg">
+            <!-- Card 2: H&M -->
+            <div
+                class="min-w-[75%] sm:min-w-[45%] lg:min-w-0 snap-center hover:shadow-lg rounded-b-xl border border-gray-100 lg:border-0 flex flex-col justify-between bg-white">
+                <img src="./Fashion_images/h&m.jpg" alt="H&M" class="rounded-t-lg w-full object-cover">
                 <div class="p-4">
                     <h3 class="text-xl font-semibold text-gray-800 text-center">H&M</h3>
                 </div>
             </div>
 
-            <div class="hover:shadow-lg rounded-b-xl">
-                <img src="./Fashion_images/brand (1).png" alt="" class="rounded-t-lg">
+            <!-- Card 3: POLO RALPH LAUREN -->
+            <div
+                class="min-w-[75%] sm:min-w-[45%] lg:min-w-0 snap-center hover:shadow-lg rounded-b-xl border border-gray-100 lg:border-0 flex flex-col justify-between bg-white">
+                <img src="./Fashion_images/brand (1).png" alt="Polo Ralph Lauren"
+                    class="rounded-t-lg w-full object-cover">
                 <div class="p-4">
                     <h3 class="text-xl font-semibold text-gray-800 text-center">POLO RALPH LAUREN</h3>
                 </div>
-
             </div>
 
-
-            <div class="hover:shadow-lg rounded-b-xl">
-                <img src="./Fashion_images/brand (2).png" alt="" class="rounded-t-lg">
+            <!-- Card 4: LACOSTE -->
+            <div
+                class="min-w-[75%] sm:min-w-[45%] lg:min-w-0 snap-center hover:shadow-lg rounded-b-xl border border-gray-100 lg:border-0 flex flex-col justify-between bg-white">
+                <img src="./Fashion_images/brand (2).png" alt="Lacoste" class="rounded-t-lg w-full object-cover">
                 <div class="p-4">
-                    <h3 class="text-xl font-semibold text-gray-800 text-center">LACOSTA</h3>
+                    <!-- Fixed typo from LACOSTA to LACOSTE -->
+                    <h3 class="text-xl font-semibold text-gray-800 text-center">LACOSTE</h3>
                 </div>
-
             </div>
 
-            <div class="hover:shadow-lg rounded-b-xl">
-                <img src="./Fashion_images/brand (3).png" alt="" class="rounded-t-lg">
+            <!-- Card 5: LOUIS VUITTON -->
+            <div
+                class="min-w-[75%] sm:min-w-[45%] lg:min-w-0 snap-center hover:shadow-lg rounded-b-xl border border-gray-100 lg:border-0 flex flex-col justify-between bg-white">
+                <img src="./Fashion_images/brand (3).png" alt="Louis Vuitton" class="rounded-t-lg w-full object-cover">
                 <div class="p-4">
-                    <h3 class="text-xl  font-semibold text-gray-800 text-center">LOUISE VUITTON</h3>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="w-full px-6 py-8 ">
-        <div class="flex grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            <img src="./Fashion_images/bbb (1).jpg" alt="" class="h-[220px] w-[610px]">
-            <img src="./Fashion_images/bbb (3).jpg" alt="" class="h-[220px] w-[610px]">
-            <img src="./Fashion_images/bbb (2).jpg" alt="" class="h-[220px] w-[610px]">
-
-        </div>
-
-    </section>
-
-
-    <section class="bg-gray-50 mb-2 w-full px-6 py-8 ">
-        <div>
-            <h1 class="text-2xl font-semibold mb-8 text-gray-800 text-center pt-5">Fivesleeve Collections</h1>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-4 mb-4">
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/fivesleve (1).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">22-23 Lyon home</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹299</span>
-                            <span class="text-green-600 font-semibold">₹219</span>
-                            <span class="text-sm text-red-500 ml-2">(30% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/fivesleve (2).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Chelsea Jersey Third 2022-2023</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹299</span>
-                            <span class="text-green-600 font-semibold">₹199</span>
-                            <span class="text-sm text-red-500 ml-2">(35% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/fivesleve (5).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">21-22 PSG third away</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹299</span>
-                            <span class="text-green-600 font-semibold">₹160</span>
-                            <span class="text-sm text-red-500 ml-2">(40% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="hover:shadow-lg rounded-b-xl mb-3">
-                    <img src="./Fashion_images/fivesleve (3).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Frankfurt 22/23</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹299</span>
-                            <span class="text-green-600 font-semibold">₹199</span>
-                            <span class="text-sm text-red-500 ml-2">(35% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl mb-3">
-                    <img src="./Fashion_images/fivesleve (4).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Frankfurt 22/23</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹299</span>
-                            <span class="text-green-600 font-semibold">₹199</span>
-                            <span class="text-sm text-red-500 ml-2">(35% OFF)</span>
-                        </p>
-                    </div>
-
+                    <!-- Fixed typo from LOUISE to LOUIS -->
+                    <h3 class="text-xl font-semibold text-gray-800 text-center">LOUIS VUITTON</h3>
                 </div>
             </div>
+
         </div>
     </section>
 
 
 
-   <section class="w-full px-4 sm:px-6 py-8 bg-gray-800 mb-6 rounded-xl">
-    <div class="flex flex-col lg:flex-row items-center">
 
-        <!-- LEFT CONTENT -->
-        <div class="w-full lg:w-1/2">
-            <h1 class="text-white text-3xl sm:text-5xl lg:text-7xl font-bold leading-tight pt-10 lg:pt-20 px-4 lg:ps-10">
-                WEDDING <br> COLLECTIONS
-            </h1>
-
-            <p class="text-sm sm:text-lg lg:text-xl text-white pt-6 lg:pt-20 px-4 sm:px-10 lg:px-20 pb-6">
-                "Explore our Wedding Collection, featuring beautiful designs made for your big day.
-                From elegant bridal wear to stylish ethnic outfits, each piece brings comfort, charm,
-                and a touch of celebration."
-            </p>
-
-            <div class="px-4 sm:px-10 lg:ms-20">
-                <a href="#"
-                    class="w-full sm:w-[250px] lg:w-[300px] h-[50px] lg:h-[60px] bg-gray-100 flex items-center justify-center gap-2 rounded-lg text-gray-800 font-medium">
-                    Explore Now
-                    <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" viewBox="0 0 14 10">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M1 5h12m0 0L9 1m4 4L9 9" />
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        <!-- RIGHT IMAGES -->
-        <div class="w-full lg:w-1/2 mt-10 lg:mt-0">
-            <div class="grid grid-cols-2 gap-4 sm:gap-6">
-                <img src="./Fashion_images/wedding collection (1).jpg"
-                    class="w-full h-[180px] sm:h-[250px] lg:h-[350px] object-cover rounded-lg">
-
-                <img src="./Fashion_images/wedding collection (2).jpg"
-                    class="w-full h-[180px] sm:h-[250px] lg:h-[350px] object-cover rounded-lg">
-
-                <img src="./Fashion_images/wedding collection (3).jpg"
-                    class="w-full h-[180px] sm:h-[250px] lg:h-[350px] object-cover rounded-lg">
-
-                <img src="./Fashion_images/wedding collection (5).jpg"
-                    class="w-full h-[180px] sm:h-[250px] lg:h-[350px] object-cover rounded-lg">
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-
-    <section class="w-full px-6 py-8 ">
-        <div class="flex grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            <img src="./Fashion_images/bg011 (2).jpg" alt="" class="h-[220px] w-[610px]">
-            <img src="./Fashion_images/bbb (3).jpg" alt="" class="h-[220px] w-[610px]">
-            <img src="./Fashion_images/bg011 (1).jpg" alt="" class="h-[220px] w-[610px]">
-
-        </div>
-
-    </section>
 
 
     <section class="bg-gray-50 mb-2 w-full px-6 py-8">
         <div>
             <h1 class="text-2xl font-semibold mb-8 text-gray-800 text-center pt-5">Trending Unisex Jersey T-shirts</h1>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-
-
-                <div class="hover:shadow-lg rounded-b-xl mb-3">
-                    <img src="./Fashion_images/jersy t-shirts02.jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Jersey Streetwear Series Number / Jersey Rugby /
-                            Jersey Hockey</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹450</span>
-                            <span class="text-green-600 font-semibold">₹360</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-
-
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts (2).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">
-                            Jersey Rugby Pria&Wanita/Jersey Hockey Casual Sport
-                            Jersey denga
-                        </h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹370</span>
-                            <span class="text-green-600 font-semibold">₹280</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts (3).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">PUTIH HITAM Oversized Boxy Retro Unisex Vintage
-                            Streetwear Outfit</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹399</span>
-                            <span class="text-green-600 font-semibold">₹309</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts (4).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Jersey Streetwear Series Number 97 / Jersey
-                            Rugby</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹450</span>
-                            <span class="text-green-600 font-semibold">₹360</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts (7).jpg" alt=""
-                        class="rounded-t-lg h-[280px] w-[280px]">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Aelfric Eden Jersey Shirts Color Blocking V-Neck
-                            Tee Oversized </h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹350</span>
-                            <span class="text-green-600 font-semibold">₹260</span>
-                            <span class="text-sm text-red-500 ml-2">(40% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-            </div>
 
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-4 mb-4">
@@ -766,8 +550,7 @@
 
 
                 <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts01 (1).jpg " alt=""
-                        class="rounded-t-lg">
+                    <img src="./Fashion_images/jersey t-shirts01 (1).jpg " alt="" class="rounded-t-lg">
                     <div class="p-4">
                         <h3 class="text-lg font-semibold text-gray-800">Jersey Number 66 - Oversize - Jersey Baseball -
                             Jersey Hockey</h3>
@@ -781,8 +564,7 @@
                 </div>
 
                 <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts01 (2).jpg " alt=""
-                        class="rounded-t-lg">
+                    <img src="./Fashion_images/jersey t-shirts01 (2).jpg " alt="" class="rounded-t-lg">
                     <div class="p-4">
                         <h3 class="text-lg font-semibold text-gray-800">JPSC ! / Black Nardo 64 / Jersey Vintage
                             Oversize Rugby Streetwear </h3>
@@ -796,8 +578,7 @@
                 </div>
 
                 <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts01 (3).jpg" alt=""
-                        class="rounded-t-lg">
+                    <img src="./Fashion_images/jersey t-shirts01 (3).jpg" alt="" class="rounded-t-lg">
                     <div class="p-4">
                         <h3 class="text-lg font-semibold text-gray-800">Jersey Number 71 - Oversize - Jersey Baseball -
                             Jersey Hockey</h3>
@@ -811,8 +592,7 @@
                 </div>
 
                 <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts (5).jpg" alt=""
-                        class="rounded-t-lg">
+                    <img src="./Fashion_images/jersey t-shirts (5).jpg" alt="" class="rounded-t-lg">
                     <div class="p-4">
                         <h3 class="text-lg font-semibold text-gray-800">BTSOUTFITS Streetwear 24 Oversize NFL Jersey
                             White Back Number</h3>
@@ -827,84 +607,10 @@
 
 
                 <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/jersey t-shirts (1).jpg" alt=""
-                        class="rounded-t-lg">
+                    <img src="./Fashion_images/jersey t-shirts (3).jpg" alt="" class="rounded-t-lg">
                     <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">RJP Jersey streetwear Number series 23</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹399</span>
-                            <span class="text-green-600 font-semibold">₹320</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <section>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5">
-            <img src="./Fashion_images/dis (1).jpg" alt="">
-            <img src="./Fashion_images/dis (5).jpg" alt="">
-            <img src="./Fashion_images/dis5.jpg" alt="" class="h-[459px] w-[350px]">
-            <img src="./Fashion_images/dis (3).jpg" alt="">
-            <img src="./Fashion_images/dis (4).jpg" alt="" class="h-[459px] w-[350px]">
-        </div>
-    </section>
-
-
-    <section class="bg-gray-50 mb-2 w-full px-6 py-8">
-        <div>
-            <h1 class="text-2xl font-semibold mb-8 text-gray-800 text-center pt-5"> Ladies Crop top & Short kurti</h1>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-
-
-                <div class="hover:shadow-lg rounded-b-xl mb-3">
-                    <img src="./Fashion_images/short kurti (1).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Striped Roll Tab Sleeve Knot Hem Shirt | SHEIN
-                            USA</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹450</span>
-                            <span class="text-green-600 font-semibold">₹360</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-
-
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (2).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">
-                            SheIn offers Band Collar Stripe Print Blouse & more to fit your fashionable needs.
-                        </h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹370</span>
-                            <span class="text-green-600 font-semibold">₹280</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (6).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">SheIn offers Single Breasted Striped Blouse &
-                            more to fit your fashionable needs.</h3>
+                        <h3 class="text-lg font-semibold text-gray-800">PUTIH HITAM Oversized Boxy Retro Unisex Vintage
+                            Streetwear Outfit</h3>
                         <p class="text-gray-600 mt-2">
                             <span class="line-through text-gray-400 mr-2">₹399</span>
                             <span class="text-green-600 font-semibold">₹309</span>
@@ -915,156 +621,22 @@
                 </div>
 
 
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (4).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800"> SheIn offers Band Collar more to fit your
-                            fashionable needs.</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹450</span>
-                            <span class="text-green-600 font-semibold">₹360</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (5).jpg" alt=""
-                        class="rounded-t-lg ">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">SheIn offers Contrast Stripe Dip Hem Cuffed
-                            Shirt & more to fit your fashionable needs. </h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹350</span>
-                            <span class="text-green-600 font-semibold">₹260</span>
-                            <span class="text-sm text-red-500 ml-2">(40% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mt-4 mb-4">
-
-
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (3).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800"> SheIn offers Band Collar Stripe Print Blouse &
-                            more to fit your fashionable needs.</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹399</span>
-                            <span class="text-green-600 font-semibold">₹340</span>
-                            <span class="text-sm text-red-500 ml-2">(15% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (7).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Pleated Detail Printed Blouse -SheIn(Sheinside)
-                        </h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹399</span>
-                            <span class="text-green-600 font-semibold">₹360</span>
-                            <span class="text-sm text-red-500 ml-2">(10% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (8).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">Rolled Up Sleeve Striped Dip Hem Blouse- Blouses
-                            at SHEIN</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹399</span>
-                            <span class="text-green-600 font-semibold">₹340</span>
-                            <span class="text-sm text-red-500 ml-2">(15% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (9).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">
-                            Plus Ruffle Hem Striped Blouse -SheIn(Sheinside)</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹399</span>
-                            <span class="text-green-600 font-semibold">₹340</span>
-                            <span class="text-sm text-red-500 ml-2">(15% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-
-                <div class="hover:shadow-lg rounded-b-xl">
-                    <img src="./Fashion_images/short kurti (10).jpg" alt=""
-                        class="rounded-t-lg">
-                    <div class="p-4">
-                        <h3 class="text-lg font-semibold text-gray-800">plus Ruffle Hem Striped Blouse Sheinside</h3>
-                        <p class="text-gray-600 mt-2">
-                            <span class="line-through text-gray-400 mr-2">₹399</span>
-                            <span class="text-green-600 font-semibold">₹320</span>
-                            <span class="text-sm text-red-500 ml-2">(20% OFF)</span>
-                        </p>
-                    </div>
-
-                </div>
-
-
             </div>
 
         </div>
     </section>
 
-
-
-    <section class="w-full px-6 py-16 bg-white">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-
-            <div>
-                <img src="./Fashion_images/font (1).png" alt="About Ziora "
-                    class="w-full h-[420px] object-cover rounded-xl shadow-md bg-gray-200">
-            </div>
-
-            <div>
-                <h2 class="text-4xl font-bold text-gray-800 mb-4">About <span class="text-yellow-700">Ziora</span></h2>
-
-                <p class="text-gray-600 text-lg leading-relaxed mb-4">
-                    Ziora is your trusted online fashion destination bringing the latest trends, premium
-                    quality, and affordable prices — all in one place. From everyday essentials to exclusive
-                    collections, we curate styles that match every personality and occasion.
-                </p>
-
-                <p class="text-gray-600 text-lg leading-relaxed mb-6">
-                    Our goal is simple: to make fashion accessible, stylish, and effortless. With a strong focus
-                    on customer experience, fast delivery, and trusted quality, Ziora continues to grow as a
-                    leading fashion brand loved by thousands.
-                </p>
-
-                <a href="#about"
-                    class="inline-block bg-yellow-600 text-white text-lg px-6 py-3 rounded-lg hover:bg-yellow-700 transition">
-                    Learn More
-                </a>
-            </div>
-
+    <section>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <img src="./Fashion_images/dis (1).jpg" alt="" class="w-full h-auto object-cover lg:h-[459px]">
+            <img src="./Fashion_images/dis (5).jpg" alt="" class="w-full h-auto object-cover lg:h-[459px]">
+            <img src="./Fashion_images/dis5.jpg" alt="" class="w-full h-auto object-cover lg:h-[459px]">
+            <img src="./Fashion_images/dis (3).jpg" alt="" class="w-full h-auto object-cover lg:h-[459px]">
+            <img src="./Fashion_images/dis (4).jpg" alt="" class="w-full h-auto object-cover lg:h-[459px]">
         </div>
     </section>
+
+
 
 
 
